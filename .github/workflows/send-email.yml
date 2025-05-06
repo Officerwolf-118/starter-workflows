@@ -1,0 +1,26 @@
+name: Send Email via iCloud
+
+on:
+  workflow_dispatch: # Allows manual triggering
+  schedule:
+    - cron: "0 12 * * *" # Sends an email daily at 12 PM UTC
+
+jobs:
+  send-email:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Send Email via iCloud SMTP
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.mail.me.com # iCloud SMTP server
+          server_port: 587
+          username: ${{ secrets.WORK_EMAIL_ADDRESS }}
+          password: ${{ secrets.WORK_EMAIL_PASSWORD }}
+          subject: "Automated Email from GitHub Actions"
+          body: "This is a test email sent from your iCloud account via GitHub Actions."
+          to: ${{ secrets.RECIPIENT_EMAIL }}
+          from: ${{ secrets.WORK_EMAIL_ADDRESS }}
